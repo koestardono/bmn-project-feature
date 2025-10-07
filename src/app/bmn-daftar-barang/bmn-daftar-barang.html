@@ -26,7 +26,7 @@
             <div class="text-center wow fadeIn" data-wow-delay="0.1s">
                 <h1 class="mb-5">Daftar <span class="text-uppercase text-primary bg-light px-2">Barang Persediaan</span></h1>
             </div>
-            <div class="row justify-content-center">
+            <div class="row justify-content-center" data-bs-keyboard="false" data-bs-backdrop="static">
                 <div class="row">
                     <div class="col-sm-4">
                         <div class="position-relative w-100 mb-1">
@@ -49,26 +49,30 @@
                 <div class="col-lg-12">
                     <div class="wow fadeIn" data-wow-delay="0.3s">
                         <form>
-                            <table class="table table-striped">
+                            <table *ngIf="barang.length !== 0" class="table table-striped">
         <thead>
             <tr>
-                <th>No</th>
-                <th>Nama</th>
+               <th>No</th>
                 <th>Kode Barang</th>
+                <th>Nama Barang</th>
+                <th>Jenis Barang</th>
+                <th>Jumlah</th>
                 <th>Action</th>
             </tr>
         </thead>
         <tbody>
-            <!-- <tr *ngFor="let peg of pegawai; let i = index">
+            <tr *ngFor="let peg of barang; let i = index">
                 <td>{{i+1}}</td>
-                <td>{{peg.nama}}</td>
-                <td>{{peg.nip}}</td>
+                <td>{{peg.kodeBarang}}</td>
+                <td>{{peg.namaBarang}}</td>
+                <td>{{peg.jenisBarang}}</td>
+                <td>{{peg.jumlah}}</td>
                 <td>
-                    <button (click)="editPegawai(peg.id)" type="button" class="btn btn-outline-warning">Edits</button>&nbsp;
-                    <button type="button" class="btn btn-outline-danger">Delete</button>
+                <button (click)="editBarang(peg.id)" type="button" class="btn btn-outline-warning">Edit</button>&nbsp;
+                <button (click)="deleteBarang(peg.id)" type="button" class="btn btn-outline-danger">Delete</button>
                 </td>
-            </tr> -->
-            <tr>
+            </tr>
+            <!-- <tr>
                 <td>1</td>
                 <td>Kertas</td>
                 <td>001</td>
@@ -79,7 +83,7 @@
                 <td>tes2</td>
                 <td>tes3</td>
                 <td>tes4</td>
-            </tr>
+            </tr> -->
         </tbody>
    </table>
                         </form>
